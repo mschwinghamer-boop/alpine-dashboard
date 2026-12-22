@@ -2,6 +2,12 @@
 name: Refresh and publish Alpine Dashboard
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'roadtrip/**'
+      - '.github/workflows/daily_update.yml'
   schedule:
        - cron: '0 5,11,17,23 * * *'
   workflow_dispatch:
@@ -43,7 +49,7 @@ jobs:
           fi
 
       - name: Fetch snow conditions
-        if: ${{ !inputs.publish_only }}
+        if: ${{ github.event_name != 'push' && !inputs.publish_only }}
         run: python fetch_snow.py
 
       - name: Save updated files
@@ -60,6 +66,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html data.json snow_history.csv _site/
+          cp -R roadtrip _site/
 
       - uses: actions/configure-pages@v5
 

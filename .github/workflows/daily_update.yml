@@ -7,6 +7,7 @@ on:
     paths:
       - 'index.html'
       - 'roadtrip/**'
+      - 'rain/**'
       - '.github/workflows/daily_update.yml'
   schedule:
        - cron: '0 5,11,17,23 * * *'
@@ -66,7 +67,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html data.json snow_history.csv _site/
-          cp -R roadtrip _site/
+          cp -R roadtrip rain _site/
 
       - uses: actions/configure-pages@v5
 
